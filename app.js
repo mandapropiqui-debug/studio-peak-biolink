@@ -87,6 +87,7 @@ $$("[data-track]").forEach(a=>a.addEventListener("click",()=>track(a.dataset.tra
 const secs=$$("main .sec"),links=$$("#menu a");let cur="inicio";
 const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){cur=e.target.dataset.sp;links.forEach(a=>a.classList.toggle("on",a.dataset.s===cur));mascot.section(cur)}}),{rootMargin:"-45% 0px -45% 0px",threshold:0});
 secs.forEach(s=>so.observe(s));
+const po=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("off",!e.isIntersecting)),{rootMargin:"120px"});secs.forEach(s=>po.observe(s));
 addEventListener("scroll",()=>{const h=document.documentElement.scrollHeight-innerHeight;$("#prog").style.transform=`scaleX(${Math.min(1,scrollY/h)})`;secs.forEach(s=>{if(s.classList.contains("mid")){const r=s.getBoundingClientRect();s.style.setProperty("--alt",Math.max(0,Math.min(1,(innerHeight-r.top)/(innerHeight+r.height))))}})},{passive:true});
 /* ===== PEAK CHECK ===== */
 (function(){
