@@ -193,5 +193,5 @@ const mascot=(()=>{
  new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(!vis)spot(-1)},{threshold:.3}).observe(tg);
  if(!RM)setInterval(()=>{if(!vis||Date.now()<hold)return;if(!cards.every(c=>c.classList.contains("in")))return;spot((cur+1)%cards.length)},2600);
  /* parallax: colunas em velocidades diferentes */
- addEventListener("scroll",()=>{if(!vis||RM)return;const r=tg.getBoundingClientRect(),p=(r.top+r.height/2-innerHeight/2)/innerHeight;cards.forEach((c,i)=>c.style.setProperty("translate",`0 ${(i%2?1:-1)*p*18}px`))},{passive:true});
+ addEventListener("scroll",()=>{if(!vis||RM||innerWidth>=1024)return;const r=tg.getBoundingClientRect(),p=(r.top+r.height/2-innerHeight/2)/innerHeight;cards.forEach((c,i)=>c.style.setProperty("translate",`0 ${(i%2?1:-1)*p*18}px`))},{passive:true});
 })();

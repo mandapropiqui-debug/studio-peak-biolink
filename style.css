@@ -438,3 +438,22 @@ body.ready #menu{transform:none}
 
 /* pausa os fundos animados das seções fora da tela */
 .sec.off .fx *{animation-play-state:paused}
+
+/* ===== desktop estável: sem camadas pesadas que o Chrome deixava de redesenhar ===== */
+@media(min-width:1024px){
+*,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#menu{background:rgba(10,33,80,.95)}
+.hp,.hr,.htag{background:rgba(6,18,43,.8)}
+.fx .cone{display:none}
+.fx i{animation:none!important}
+.sec.mid{background-position:50% 40%!important;transition:none}
+.heroimg img{animation:none}
+.t .w{filter:none;transition:opacity .6s,transform .6s cubic-bezier(.16,1,.3,1)}
+.ti,.tm.in .ti img{animation:none}
+.tm.in::after,.tm.spot::after{animation:none}
+.tg.sp .tm:not(.spot) .ti{filter:none}
+.ti,.ti img{transition:none}
+.tg{perspective:none}
+.tm .tnm .l{opacity:1;transform:none;transition:none;animation:none;display:inline}
+.tnum{background:rgba(10,33,80,.85)}
+}
